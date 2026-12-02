@@ -17,18 +17,20 @@ The portfolio is live on `sanjaylagariya.vercel.app`: responsive at three sizes,
 - [x] Accessibility audit in CI (axe-core, six pages, two widths). It found and fixed one real issue (logo link name)
 - [x] Fonts self-hosted from npm (`@fontsource-variable/*`); font preload removed a layout shift (CLS 0.03 to 0); Google Fonts blocked in CI
 - [x] Lighthouse budget in CI (home and one case study): performance 85, other categories 95. Local: 99 to 100 performance, 100 for the rest
-- [x] **Image pipeline** (23 Nov 2026): `cover:` in a project's frontmatter takes a file from `src/assets/shots/`; covers become 800 px and 1600 px WebP; images in the case study text are converted to WebP too. Tested with a sample image; projects without a cover keep the drawn placeholder. Guide: `Docs/SCREENSHOTS.md`
+- [x] Image pipeline: `cover:` takes a file from `src/assets/shots/`; covers become 800 px and 1600 px WebP; images in the case study text are converted too. Tested with a sample image. Guide: `Docs/SCREENSHOTS.md`
+- [x] `frontend-design` agent skill added in `.agents/skills/` (identical to the resume repo's copy) (23 Nov 2026)
 - [x] Research on resume and portfolio best practices
 
 ## Backlog, in order
-1. [ ] Add `.agents/skills/frontend-design` to this repo
-2. [ ] Use `astro:assets` for the portrait too (the two `<img src="/portrait.svg">` tags), once a real photo arrives
-3. [ ] Shelf polish once real covers exist: check the cover crop (it crops to the top of the screenshot), and decide whether spine colours should follow each project
-4. [ ] Decide on a Sakuga VFX control (`finktheartist/sakuga-vfx`, MIT) for one spot on the Contact page, or drop the idea
-5. [ ] A short "now" page and notes section, once there is something to say
-6. [ ] Colour theme choice (Sky, Blue, Marigold, Mint, Coral) as an optional footer control, if wanted
-7. [ ] Keyboard and screen reader pass by hand on the shelf (automated checks pass; a human check is still worth doing)
-8. [ ] Add the site to Google Search Console and submit the sitemap (needs the owner to verify ownership)
+1. [ ] Use `astro:assets` for the portrait too (the two `<img src="/portrait.svg">` tags), once a real photo arrives
+2. [ ] Shelf polish once real covers exist: check the cover crop (it crops to the top of the screenshot), and decide whether spine colours should follow each project
+3. [ ] Decide on a Sakuga VFX control (`finktheartist/sakuga-vfx`, MIT) for one spot on the Contact page, or drop the idea
+4. [ ] A short "now" page and notes section, once there is something to say
+5. [ ] Colour theme choice (Sky, Blue, Marigold, Mint, Coral) as an optional footer control, if wanted
+6. [ ] Keyboard and screen reader pass by hand on the shelf (automated checks pass; a human check is still worth doing)
+7. [ ] Add the site to Google Search Console and submit the sitemap (needs the owner to verify ownership)
+
+Most remaining work needs content from the owner (see `Docs/NEEDS.md`). Until it arrives, the code side of both sites is in a finished state.
 
 Research notes behind the backlog: the portfolio should state the role in the first screen, use one consistent format per project, keep links working, and load fast on mobile. Recruiters scan for a few seconds, so the strongest three projects must come first.
 

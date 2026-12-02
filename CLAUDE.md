@@ -13,7 +13,7 @@ Sanjay Lagariya's **main portfolio site**, live at https://sanjaylagariya.vercel
 The portfolio links to the resume; the resume links back to the portfolio for detail.
 
 ## Status
-Live on `main`. Responsive for phone, tablet and desktop, with a book-spine project index ("the shelf") on tablet and desktop. Real content is arriving in pieces from the owner, so the site currently uses **dummy content** (a drawn portrait, generated project covers, written-out case studies and a bio). Nothing is highlighted as a placeholder on the page. `Docs/NEEDS.md` lists what is missing and where each dummy item lives.
+Live on `main`. Responsive for phone, tablet and desktop, with a book-spine project index ("the shelf") on tablet and desktop. Real content is arriving in pieces from the owner, so the site currently uses **dummy content** (a drawn portrait, generated project covers, written-out case studies and a bio). Nothing is highlighted as a placeholder on the page. `Docs/NEEDS.md` lists what is missing and where each dummy item lives. The screenshot pipeline is ready (`Docs/SCREENSHOTS.md`).
 
 ## Working agreement
 The owner has asked for continuous progress without approval for each step. Work through `Docs/TASKS.md` in order, keep `Docs/NEEDS.md` current, and note what was done and what is next in `Docs/TASKS.md` so a later session can continue. The owner gives feedback occasionally; act on it first.
@@ -25,6 +25,7 @@ The owner has asked for continuous progress without approval for each step. Work
 - `Docs/CONVENTIONS.md` — rules for content, git, accessibility, performance, agent skills
 - `Docs/DESIGN.md` — the visual system and how it relates to the resume site
 - `Docs/CONTENT.md` — project inventory, case study template, about-page facts
+- `Docs/SCREENSHOTS.md` — how real screenshots and photos are added
 
 ## Commands
 ```
@@ -50,7 +51,7 @@ Node 22.23.4 or newer is required (Astro 7). Dependency versions are pinned.
 8. Fonts are self-hosted through `@fontsource-variable/*`. Do not add Google Fonts or other third-party font links. Keep the two `<link rel="preload">` tags in `Base.astro`; without them the headline shifts layout when the font loads.
 9. Domain changes are made in the Vercel dashboard or connector. If the primary domain changes, update `site` in `astro.config.mjs`, the sitemap line in `public/robots.txt`, and the canonical check in `ci.yml`.
 10. Do not add Next.js, Tailwind, PostCSS or shadcn files back. A leftover `postcss.config.mjs` breaks the Astro build.
-11. Do not commit large binaries or spare files.
+11. Do not commit large binaries or spare files. Image files are uploaded by the owner, not by agents.
 
 ## Skills
-Project skills live in `.agents/skills/`. Use `frontend-design` for UI work (copy it in from `Sanju2op.github.io/.agents/skills/frontend-design/`; see `Docs/TASKS.md`).
+Project skills live in `.agents/skills/`. Use `frontend-design` (present in this repo) for UI work.
