@@ -1,7 +1,13 @@
-/* Shared with Sanju2op.github.io: keep token names in sync. Fonts are self-hosted via @fontsource-variable (imported in Base.astro). */
+/* Shared with Sanju2op.github.io: keep token names in sync. Fonts are self-hosted via @fontsource-variable (imported in Base.astro).
+   Book cloth is the default; the others are chosen from the footer and saved per visitor. Every theme keeps text at 4.5:1 or better. */
 :root {
   --bg: #A94E32; --fg: #FAF9F5; --soft: #FBEEE6; --card: #FAF9F5; --card-fg: #3A1A10;
   --display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
   --body: "Newsreader Variable", Georgia, "Times New Roman", serif;
   color-scheme: dark;
 }
+:root[data-theme="sky"] { --bg: #9CC9FF; --fg: #0B1B33; --soft: #1F3B63; --card: #F4F9FF; --card-fg: #0B1B33; color-scheme: light; }
+:root[data-theme="blue"] { --bg: #1E40D8; --fg: #F4F7FF; --soft: #C7D3FF; --card: #F4F7FF; --card-fg: #0E1B4D; color-scheme: dark; }
+:root[data-theme="marigold"] { --bg: #F7B92B; --fg: #1A1408; --soft: #3F3112; --card: #FFFDF6; --card-fg: #1A1408; color-scheme: light; }
+:root[data-theme="mint"] { --bg: #8FDDB0; --fg: #0B2418; --soft: #1F4B35; --card: #F6FFF9; --card-fg: #0B2418; color-scheme: light; }
+:root[data-theme="coral"] { --bg: #FF8A73; --fg: #2A0D07; --soft: #5A2318; --card: #FFF6F3; --card-fg: #2A0D07; color-scheme: light; }

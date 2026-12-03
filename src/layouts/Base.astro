@@ -12,6 +12,8 @@ const { title = site.title, description = site.description, index = true, image 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const path = Astro.url.pathname;
+// [key, label, swatch colour]. The first is the default and carries no data-theme attribute.
+const themes: [string, string, string][] = [['bookcloth', 'Book cloth', '#A94E32'], ['sky', 'Sky', '#9CC9FF'], ['blue', 'Blue', '#1E40D8'], ['marigold', 'Marigold', '#F7B92B'], ['mint', 'Mint', '#8FDDB0'], ['coral', 'Coral', '#FF8A73']];
 ---
 <!doctype html>
 <html lang="en">
@@ -37,6 +39,10 @@ const path = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      /* apply the saved colour before first paint so there is no flash */
+      (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { } })();
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -55,7 +61,37 @@ const path = Astro.url.pathname;
       <footer>
         <p>{site.name}</p>
         <p><a href={site.github}>GitHub</a> · <a href={site.linkedin}>LinkedIn</a> · <a href={`mailto:${site.email}`}>Email</a></p>
+        <p class="theme">Page colour
+          <span class="swatches" role="group" aria-label="Page colour">
+            {themes.map(([key, label, hex]) => <button type="button" class="swatch" data-key={key} aria-label={label} aria-pressed="false" style={`background:${hex}`}></button>)}
+          </span>
+        </p>
       </footer>
     </div>
   </body>
 </html>
+
+<style>
+  .theme { display: flex; align-items: center; gap: 0.7rem; width: 100%; margin-top: 0.4rem; }
+  .swatches { display: inline-flex; gap: 0.55rem; }
+  .swatch { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 2px solid var(--fg); cursor: pointer; padding: 0; }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+  .swatch:focus-visible { outline: 3px solid var(--fg); outline-offset: 5px; }
+</style>
+
+<script>
+  /* page colour picker, remembered per visitor; book cloth (the first swatch) is the default */
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.swatch'));
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function apply(key: string | null) {
+    const found = buttons.find((b) => b.dataset.key === key) ?? buttons[0];
+    if (found === buttons[0]) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', found.dataset.key!);
+    meta?.setAttribute('content', found.style.background ? getComputedStyle(found).backgroundColor : '#A94E32');
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === found));
+  }
+  for (const b of buttons) b.addEventListener('click', () => { apply(b.dataset.key!); try { localStorage.setItem('theme', b.dataset.key!); } catch { /* storage unavailable */ } });
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('theme'); } catch { /* storage unavailable */ }
+  apply(saved);
+</script>
