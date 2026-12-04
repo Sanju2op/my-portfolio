@@ -3,7 +3,7 @@
 Status key: [x] done, [ ] to do, [owner] waiting on Sanjay (see `Docs/NEEDS.md`).
 
 ## Where we are (updated 23 Nov 2026)
-The portfolio is live on `sanjaylagariya.vercel.app`: responsive at three sizes, with dummy content standing in for the missing real content, a book-shelf project index on tablet and desktop, per-project social images, self-hosted fonts, an image pipeline ready for real screenshots, and an accessibility audit and Lighthouse budget in CI. The resume is live on `sanju2op.github.io`. The next session should continue with **Backlog, in order** below.
+The portfolio is live on `sanjaylagariya.vercel.app`: responsive at three sizes, with dummy content standing in for the missing real content, a book-shelf project index on tablet and desktop, six colour themes with a footer picker, per-project social images, self-hosted fonts, an image pipeline ready for real screenshots, and an accessibility audit and Lighthouse budget in CI. The resume is live on `sanju2op.github.io`. The next session should continue with **Backlog, in order** below.
 
 ## Done
 - [x] Astro rebuild, Vercel deploy, GitHub Actions CI, domain `sanjaylagariya.vercel.app`
@@ -17,18 +17,18 @@ The portfolio is live on `sanjaylagariya.vercel.app`: responsive at three sizes,
 - [x] Accessibility audit in CI (axe-core, six pages, two widths). It found and fixed one real issue (logo link name)
 - [x] Fonts self-hosted from npm (`@fontsource-variable/*`); font preload removed a layout shift (CLS 0.03 to 0); Google Fonts blocked in CI
 - [x] Lighthouse budget in CI (home and one case study): performance 85, other categories 95. Local: 99 to 100 performance, 100 for the rest
-- [x] Image pipeline: `cover:` takes a file from `src/assets/shots/`; covers become 800 px and 1600 px WebP; images in the case study text are converted too. Tested with a sample image. Guide: `Docs/SCREENSHOTS.md`
-- [x] `frontend-design` agent skill added in `.agents/skills/` (identical to the resume repo's copy) (23 Nov 2026)
+- [x] Image pipeline: `cover:` takes a file from `src/assets/shots/`; covers become 800 px and 1600 px WebP; images in the case study text are converted too. Guide: `Docs/SCREENSHOTS.md`
+- [x] `frontend-design` agent skill added in `.agents/skills/` (identical to the resume repo's copy)
+- [x] **Colour themes** (23 Nov 2026): footer picker with book cloth (default), Sky, Blue, Marigold, Mint and Coral; choice saved per visitor with no flash on load; keyboard operable; the accessibility audit now also runs on the home page and one case study in every other theme and passes. Brings back the light blue (Sky) the owner asked to keep
 - [x] Research on resume and portfolio best practices
 
 ## Backlog, in order
 1. [ ] Use `astro:assets` for the portrait too (the two `<img src="/portrait.svg">` tags), once a real photo arrives
-2. [ ] Shelf polish once real covers exist: check the cover crop (it crops to the top of the screenshot), and decide whether spine colours should follow each project
-3. [ ] Decide on a Sakuga VFX control (`finktheartist/sakuga-vfx`, MIT) for one spot on the Contact page, or drop the idea
+2. [ ] Shelf polish once real covers exist: check the cover crop (it crops to the top of the screenshot), and decide whether spine colours should follow each project or the chosen theme
+3. [ ] Decide on a Sakuga VFX control (`finktheartist/sakuga-vfx`, MIT) for one spot on the Contact page, or drop the idea. Current view: skip it; it adds weight and clashes with the quiet design
 4. [ ] A short "now" page and notes section, once there is something to say
-5. [ ] Colour theme choice (Sky, Blue, Marigold, Mint, Coral) as an optional footer control, if wanted
-6. [ ] Keyboard and screen reader pass by hand on the shelf (automated checks pass; a human check is still worth doing)
-7. [ ] Add the site to Google Search Console and submit the sitemap (needs the owner to verify ownership)
+5. [ ] Keyboard and screen reader pass by hand on the shelf and the colour picker (automated checks pass; a human check is still worth doing)
+6. [ ] Add the site to Google Search Console and submit the sitemap (needs the owner to verify ownership)
 
 Most remaining work needs content from the owner (see `Docs/NEEDS.md`). Until it arrives, the code side of both sites is in a finished state.
 

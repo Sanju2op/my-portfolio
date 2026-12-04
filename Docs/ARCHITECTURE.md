@@ -21,14 +21,14 @@ The repo started as a Next.js 15 template with generic copy and a one-line READM
 ## Repo layout
 ```
 .github/workflows/ci.yml   build, output checks, axe accessibility audit and Lighthouse budget on every push and pull request
-scripts/a11y.py            runs axe-core against the built pages at phone and desktop widths
+scripts/a11y.py            runs axe-core against the built pages at phone and desktop widths, and the home page and one case study in every colour theme
 scripts/lighthouse_check.py   fails if a Lighthouse category is under its budget
 src/
   assets/shots/            real screenshots (uploaded by the owner; see Docs/SCREENSHOTS.md)
   content/projects/*.mdx   one file per project; frontmatter + case study body
   content.config.ts        collection schema
   data/site.ts             name, role, employer, links, nav, bio, skills, timeline
-  layouts/Base.astro       head, SEO tags (per-page social image), font imports and preloads, nav, footer
+  layouts/Base.astro       head, SEO tags (per-page social image), font imports and preloads, nav, footer with the colour picker
   components/ProjectList.astro   the project index: a plain list on phones, "the shelf" of book spines on tablet and desktop
   pages/
     index.astro            home (hero with portrait, selected work, skills, contact)
@@ -39,12 +39,12 @@ src/
     portrait.svg.ts        dummy portrait drawn at build time (replaced by a real photo)
     og.png.ts              site social image drawn at build time
     og/[slug].png.ts       one social image per project, drawn at build time
-  styles/tokens.css        colour and type tokens (names shared with the resume site)
+  styles/tokens.css        colour themes and type tokens (names shared with the resume site)
   styles/global.css        layout, responsive breakpoints and components
 public/                    favicon.svg, robots.txt
 vercel.json                { "framework": "astro" }
 Docs/                      these documents
-.agents/skills/            frontend-design (to add)
+.agents/skills/            frontend-design
 ```
 
 ## Content model: `projects` collection
@@ -68,8 +68,11 @@ The page URL is the file name: `testimonials-system.mdx` is `/projects/testimoni
 - Home hero: portrait beside the text from 52 rem. Project index: plain list below 48 rem, the shelf from 48 rem. Case study: facts sidebar beside the text from 64 rem.
 - Every change is tested at 390, 820 and 1366 px (and the shelf at 768, 1024 and 1600 px).
 
+## Colour themes
+Tokens in `tokens.css`: `--bg`, `--fg`, `--soft`, `--card`, `--card-fg`. The default (book cloth: ivory on clay) is the base `:root` block; Sky, Blue, Marigold, Mint and Coral are `:root[data-theme="..."]` overrides. `Base.astro` renders six swatch buttons in the footer; a small bundled script applies and saves the choice in `localStorage` and updates the `theme-color` meta, and a tiny inline script in `<head>` applies the saved theme before first paint so there is no flash. The first swatch is the default and carries no `data-theme` attribute. `scripts/a11y.py` runs axe (including colour contrast) in every theme.
+
 ## The shelf
-`ProjectList.astro` renders each project as a list item with a spine link and a panel (cover, title, summary, stack). Below 48 rem the spine is hidden and the panel shows as a list row. From 48 rem the items are book spines on a board; hovered or keyboard-focused spines (or the first, when none is active) grow to show the panel. A container query hides the cover when the open book is too narrow, so text never clips. It uses `:has()` and container queries (supported in current browsers).
+`ProjectList.astro` renders each project as a list item with a spine link and a panel (cover, title, summary, stack). Below 48 rem the spine is hidden and the panel shows as a list row. From 48 rem the items are book spines on a board; hovered or keyboard-focused spines (or the first, when none is active) grow to show the panel. A container query hides the cover when the open book is too narrow, so text never clips. It uses `:has()` and container queries (supported in current browsers). Spine colours are fixed and independent of the colour theme.
 
 ## Images
 - A project with `cover` set uses Astro's `<Image>`: cropped to the top of the screenshot, 800 px wide in the project list and 1600 px wide for the case study banner, converted to WebP. Without `cover`, the drawn SVG cover at `/covers/<slug>.svg` is used.
@@ -87,14 +90,14 @@ Bricolage Grotesque (display) and Newsreader (body) are self-hosted through `@fo
 - **Primary domain:** `sanjaylagariya.vercel.app` (free `vercel.app` name; nothing was purchased).
 - **Other addresses on the project:** `my-portfolio-vert-gamma.vercel.app` is an old auto-generated name to remove in the Vercel dashboard (Project → Settings → Domains → Remove); the connector cannot remove domains. Vercel's per-deployment and per-branch URLs cannot be removed and are only reachable by the owner while Deployment Protection is on.
 - **If the primary domain changes:** update `site` in `astro.config.mjs`, the sitemap line in `public/robots.txt`, the canonical check in `ci.yml`, the resume site's `portfolio` link, the GitHub profile and LinkedIn.
-- **GitHub Actions CI** (`ci.yml`): install, build, then check that key pages and social images exist, the canonical URL is the primary domain, no phone number or `tel:` link is in the build and no Google Fonts request is present; then run axe-core (WCAG 2 A and AA) on six pages at two widths (fails on serious or critical issues); then Lighthouse on the home page and one case study (performance 85, other categories 95). It does not deploy; Vercel does.
+- **GitHub Actions CI** (`ci.yml`): install, build, then check that key pages and social images exist, the canonical URL is the primary domain, no phone number or `tel:` link is in the build and no Google Fonts request is present; then run axe-core (WCAG 2 A and AA) on six pages at two widths plus the home page and one case study in each of the other five colour themes (fails on serious or critical issues); then Lighthouse on the home page and one case study (performance 85, other categories 95). It does not deploy; Vercel does.
 
 ## SEO
 Title, description, canonical, Open Graph and Twitter tags per page; a per-project social image; JSON-LD `Person` on the home page and `CreativeWork` plus `BreadcrumbList` on each case study; generated `sitemap-index.xml`; `robots.txt`.
 
 ## Performance budget
 - Lighthouse mobile 95 or better in all four categories; CI enforces 85 for performance and 95 for the rest. Local scores: 99 to 100 for performance, 100 for the others
-- Under 50 KB of JavaScript on the home page (it ships none today)
+- Under 50 KB of JavaScript on the home page (about 1 KB today: the colour picker)
 - Project images as WebP, each under about 150 KB
 - Two font families at most
 
