@@ -11,9 +11,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Projects', href: '/projects/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Projects', href: '/#work' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 // DUMMY: replace with the real bio (tracked in Docs/NEEDS.md)

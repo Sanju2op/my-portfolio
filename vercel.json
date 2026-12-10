@@ -1,1 +1,13 @@
-{ "framework": "astro" }
+{
+  "framework": "astro",
+  "redirects": [
+    { "source": "/projects", "destination": "/#work", "permanent": false },
+    { "source": "/projects/", "destination": "/#work", "permanent": false },
+    { "source": "/projects/:slug", "destination": "/#project-:slug", "permanent": false },
+    { "source": "/projects/:slug/", "destination": "/#project-:slug", "permanent": false },
+    { "source": "/about", "destination": "/#about", "permanent": false },
+    { "source": "/about/", "destination": "/#about", "permanent": false },
+    { "source": "/contact", "destination": "/#contact", "permanent": false },
+    { "source": "/contact/", "destination": "/#contact", "permanent": false }
+  ]
+}

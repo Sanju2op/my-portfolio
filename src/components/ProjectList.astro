@@ -5,67 +5,113 @@ interface Props { items: CollectionEntry<'projects'>[] }
 const { items } = Astro.props;
 // Spine label: the title up to the first " & ", ": " or dash
 const short = (t: string) => t.split(/ [&:–-] /)[0].trim();
+const linkLabels = [['live', 'Live site'], ['code', 'Code'], ['docs', 'Screen layouts']] as const;
 ---
-<ul class="projects shelf">
-  {items.map((p) => (
-    <li>
-      <a class="spine" href={`/projects/${p.id}/`}><span>{short(p.data.title)}</span></a>
-      <div class="panel">
-        <a class="cover" href={`/projects/${p.id}/`} tabindex="-1" aria-hidden="true">
+<div data-shelf>
+  <!-- Tablet and desktop: spines stand still on a board; the active one lifts and its preview shows below -->
+  <div class="shelf-wrap">
+    <ul class="shelf">
+      {items.map((p, i) => (
+        <li data-id={p.id} class:list={[{ active: i === 0 }]}>
+          <button type="button" class="spine" data-open={p.id} aria-haspopup="dialog">
+            <span class="book"><span class="label">{short(p.data.title)}</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="previews">
+      {items.map((p, i) => (
+        <article class="preview" data-id={p.id} data-active={i === 0 ? '' : undefined}>
+          <div class="cover">
+            {p.data.cover
+              ? <Image src={p.data.cover} alt="" width={800} height={500} fit="cover" position="top" format="webp" quality={75} loading="lazy" />
+              : <img src={`/covers/${p.id}.svg`} alt="" width="800" height="500" loading="lazy" />}
+          </div>
+          <div class="info">
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            {p.data.stack.length > 0 && <p class="stack">{p.data.stack.join(', ')}</p>}
+            <p class="actions">
+              <button type="button" class="open-btn" data-open={p.id} aria-haspopup="dialog">Read the case study</button>
+              {linkLabels.filter(([k]) => p.data.links[k]).map(([k, label]) => <a href={p.data.links[k]} target="_blank" rel="noopener noreferrer">{label}</a>)}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Phone: a plain list -->
+  <ul class="plain">
+    {items.map((p) => (
+      <li>
+        <div class="cover">
           {p.data.cover
             ? <Image src={p.data.cover} alt="" width={800} height={500} fit="cover" position="top" format="webp" quality={75} loading="lazy" />
             : <img src={`/covers/${p.id}.svg`} alt="" width="800" height="500" loading="lazy" />}
-        </a>
+        </div>
         <div class="info">
-          <h3><a href={`/projects/${p.id}/`}>{p.data.title}</a></h3>
+          <h3>{p.data.title}</h3>
           <p>{p.data.summary}</p>
           {p.data.stack.length > 0 && <p class="stack">{p.data.stack.join(', ')}</p>}
+          <p class="actions">
+            <button type="button" class="open-btn" data-open={p.id} aria-haspopup="dialog">Read the case study</button>
+            {linkLabels.filter(([k]) => p.data.links[k]).map(([k, label]) => <a href={p.data.links[k]} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </p>
         </div>
-      </div>
-    </li>
-  ))}
-</ul>
+      </li>
+    ))}
+  </ul>
+</div>
 
 <style>
-  /* Phone: a plain list, cover beside or above the text */
-  .projects li { display: block; padding: 1.4rem 0 1.6rem; }
-  .spine { display: none; }
-  .panel { display: grid; gap: 1rem 1.6rem; }
-  @media (min-width: 40rem) and (max-width: 47.99rem) {
-    .panel { grid-template-columns: clamp(12rem, 28vw, 19rem) 1fr; align-items: center; }
-  }
+  .cover { display: block; border: 2px solid var(--fg); background: var(--card); overflow: hidden; aspect-ratio: 16 / 10; }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  h3 { margin: 0 0 0.25rem; font: 700 clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem)/1.2 var(--display); font-stretch: 90%; }
+  .info p { margin: 0 0 0.5rem; }
+  .stack { font: 600 0.95rem var(--display); color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin-top: 0.8rem !important; font: 600 1rem var(--display); }
+  .open-btn { font: 600 1rem var(--display); padding: 0.55rem 1.1rem; background: var(--fg); color: var(--bg); border: 2px solid var(--fg); cursor: pointer; }
+  .open-btn:hover { background: transparent; color: var(--fg); }
+  .open-btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 
-  /* Tablet and desktop: the shelf. Spines stand on a board; the active book opens to a page. */
+  /* Phone: plain list */
+  .shelf-wrap { display: none; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { border-top: 2px solid var(--fg); padding: 1.4rem 0 1.6rem; display: grid; gap: 1rem 1.6rem; }
+  .plain li:last-child { border-bottom: 2px solid var(--fg); }
+  @media (min-width: 34rem) and (max-width: 47.99rem) { .plain li { grid-template-columns: clamp(11rem, 30vw, 17rem) 1fr; align-items: center; } }
+
+  /* Tablet and desktop: the shelf. Nothing here changes size or position when you hover, so the pointer can never land on a different book mid-animation. */
   @media (min-width: 48rem) {
-    .shelf { --w: clamp(3.6rem, 6.5vw, 5.4rem); display: flex; align-items: flex-end; gap: 0.55rem; padding: 0 0.6rem; border-bottom: 14px solid var(--fg); min-height: 24.5rem; }
-    .shelf li { flex: 0 0 var(--w); height: var(--h); display: flex; padding: 0; overflow: hidden; background: var(--tone); color: var(--ink); border: 2px solid var(--fg); border-bottom: 0; transition: flex-grow 0.45s cubic-bezier(0.3, 0.7, 0.2, 1); }
-    .shelf li:last-child { border-bottom: 0; }
-    .shelf li:nth-child(5n+1) { --tone: #7E3A24; --ink: #FAF9F5; --h: 24rem; }
-    .shelf li:nth-child(5n+2) { --tone: #FAF9F5; --ink: #3A1A10; --h: 22.5rem; }
-    .shelf li:nth-child(5n+3) { --tone: #E0A458; --ink: #2A1A06; --h: 23.5rem; }
-    .shelf li:nth-child(5n+4) { --tone: #8FB08A; --ink: #14260F; --h: 22rem; }
-    .shelf li:nth-child(5n+5) { --tone: #7FA3C4; --ink: #0B1B33; --h: 23rem; }
+    .plain { display: none; }
+    .shelf-wrap { display: block; }
+    .shelf { list-style: none; margin: 0; padding: 0.9rem 0.6rem 0; display: flex; align-items: flex-end; gap: 0.7rem; border-bottom: 14px solid var(--fg); }
+    .shelf li { flex: 1 1 0; max-width: 8.5rem; height: var(--h); position: relative; }
+    .shelf li:nth-child(5n+1) { --tone: #7E3A24; --ink: #FAF9F5; --h: 21rem; }
+    .shelf li:nth-child(5n+2) { --tone: #FAF9F5; --ink: #3A1A10; --h: 19.5rem; }
+    .shelf li:nth-child(5n+3) { --tone: #E0A458; --ink: #2A1A06; --h: 20.5rem; }
+    .shelf li:nth-child(5n+4) { --tone: #8FB08A; --ink: #14260F; --h: 19rem; }
+    .shelf li:nth-child(5n+5) { --tone: #7FA3C4; --ink: #0B1B33; --h: 20rem; }
+    .spine { display: block; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .spine:focus-visible { outline: 3px solid var(--fg); outline-offset: 5px; }
+    .book { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding: 1.5rem 0; background: var(--tone); color: var(--ink); border: 2px solid var(--fg); border-bottom: 0; transition: transform 0.18s ease-out; }
+    .book::before, .book::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; height: 3px; background: currentColor; opacity: 0.5; }
+    .book::before { top: 0.7rem; }
+    .book::after { bottom: 0.7rem; }
+    .label { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(1.05rem, 0.7rem + 0.7vw, 1.25rem)/1 var(--display); font-stretch: 85%; white-space: nowrap; }
+    .shelf li.active .book { transform: translateY(-0.8rem); }
 
-    .spine { display: flex; flex: 0 0 calc(var(--w) - 4px); justify-content: center; align-items: flex-start; padding: 1.5rem 0; position: relative; color: inherit; text-decoration: none; }
-    .spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(1.05rem, 0.7rem + 0.7vw, 1.25rem)/1 var(--display); font-stretch: 85%; letter-spacing: 0.01em; white-space: nowrap; }
-    .spine::before, .spine::after { content: ''; position: absolute; left: 0.75rem; right: 0.75rem; height: 3px; background: currentColor; opacity: 0.5; }
-    .spine::before { top: 0.7rem; }
-    .spine::after { bottom: 0.7rem; }
-    .shelf .spine:hover { background: none; color: inherit; }
-    .spine:focus-visible { outline-offset: -7px; }
-
-    .panel { flex: 1 1 auto; min-width: 16rem; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 1.2rem 1.6rem; padding: 1.4rem; background: var(--card); color: var(--card-fg); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.45s; }
-    .panel a:hover { background: var(--card-fg); color: var(--card); }
-    .panel .cover { flex: 0 1 clamp(12rem, 38%, 18rem); }
-    .panel .info { flex: 1 1 12rem; }
-    /* not enough room for cover and text side by side: text only */
-    @container (max-width: 26.5rem) { .cover { display: none; } }
-    .panel h3 { font-size: 1.35rem; }
-    .panel .stack { color: var(--card-fg); opacity: 0.75; }
-
-    /* open state: hovered, keyboard-focused, or the first book when nothing else is active */
-    .shelf li:hover, .shelf li:focus-within { flex: 1 1 var(--w); }
-    .shelf:not(:has(li:hover, li:focus-within)) li:first-child { flex: 1 1 var(--w); }
-    .shelf li:hover .panel, .shelf li:focus-within .panel, .shelf:not(:has(li:hover, li:focus-within)) li:first-child .panel { opacity: 1; visibility: visible; transition: opacity 0.3s 0.15s, visibility 0s; }
+    /* all previews share one grid cell, so the area keeps the height of the tallest and never shifts the page */
+    .previews { display: grid; margin-top: 1.6rem; }
+    .preview { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; padding: 1.4rem; background: var(--card); color: var(--card-fg); opacity: 0; visibility: hidden; transition: opacity 0.15s; }
+    .preview[data-active] { opacity: 1; visibility: visible; }
+    .preview .cover { flex: 0 1 clamp(12rem, 36%, 18rem); border-color: var(--card-fg); }
+    .preview .info { flex: 1 1 14rem; }
+    .preview .stack { color: var(--card-fg); opacity: 0.75; }
+    .preview .open-btn { background: var(--card-fg); color: var(--card); border-color: var(--card-fg); }
+    .preview .open-btn:hover { background: transparent; color: var(--card-fg); }
+    .preview a:hover { background: var(--card-fg); color: var(--card); }
+    .preview :is(button, a):focus-visible { outline-color: var(--card-fg); }
   }
 </style>

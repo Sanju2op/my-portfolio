@@ -1,29 +1,42 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { site, skills } from '../data/site';
+import { site, bio, skills, timeline } from '../data/site';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = all.filter((p) => p.data.featured);
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: `${Astro.site}`, jobTitle: site.role,
-  worksFor: { '@type': 'Organization', name: site.employer },
-  email: site.email, sameAs: [site.github, site.linkedin, site.resume],
-  knowsAbout: ['JavaScript', 'React', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'Java'],
-};
+const entries = await Promise.all(all.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+const linkLabels = [['live', 'Live site'], ['code', 'Code'], ['docs', 'Screen layouts']] as const;
+const base = `${Astro.site}`.replace(/\/$/, '');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: `${Astro.site}`, jobTitle: site.role,
+    worksFor: { '@type': 'Organization', name: site.employer },
+    email: site.email, sameAs: [site.github, site.linkedin, site.resume],
+    knowsAbout: ['JavaScript', 'React', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'Java'],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Selected work',
+    itemListElement: all.map((p, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'CreativeWork', name: p.data.title, description: p.data.summary, url: `${base}/#project-${p.id}`, author: { '@type': 'Person', name: site.name }, keywords: p.data.stack.join(', ') },
+    })),
+  },
+];
 ---
 <Base>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
   <div class="hero">
     <div>
       <h1>{site.name}</h1>
       <p class="role">{site.role} at {site.employer}</p>
       <div class="intro">
         <p class="lede">I build web apps from the React screens to the Node and Express code and the database behind them.</p>
-        <p>Below are the projects I would show first. Each one links to its code, and the case studies explain what I built and why.</p>
+        <p>Pick a book from the shelf below to preview a project, then open it to read how it was built.</p>
         <div class="cta">
-          <a class="btn solid" href="/projects/">See my projects</a>
+          <a class="btn solid" href="#work">See my projects</a>
           <a class="btn line" href={site.resume}>Read my resume</a>
         </div>
       </div>
@@ -31,22 +44,106 @@ const jsonLd = {
     <img class="portrait" src="/portrait.svg" alt="Portrait of Sanjay Lagariya" width="480" height="576" />
   </div>
 
-  <section aria-labelledby="work">
-    <h2 id="work">Selected work</h2>
-    <ProjectList items={featured} />
-    <p class="more"><a href="/projects/">All projects</a></p>
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <ProjectList items={all} />
   </section>
 
-  <section aria-labelledby="use">
-    <h2 id="use">What I work with</h2>
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <p class="lede">I am a full-stack developer based in Gujarat, India, working at {site.employer}.</p>
+    {bio.map((para) => <p>{para}</p>)}
+    <h3 class="sub">Where I’ve been</h3>
+    <dl class="timeline">
+      {timeline.map((t) => <><dt>{t.when}</dt><dd><strong>{t.what}</strong>{t.note && <span>{t.note}</span>}</dd></>)}
+    </dl>
+    <h3 class="sub">What I work with</h3>
     <dl class="skills">{skills.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
   </section>
 
-  <section aria-labelledby="hi">
-    <h2 id="hi">Say hi</h2>
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Say hi</h2>
     <div class="contact">
       <p>Got something to build, or just a question? Email is best.</p>
       <p><a class="email" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <div class="elsewhere">
+        <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={site.resume}>Resume</a>
+      </div>
     </div>
   </section>
+
+  {entries.map(({ entry, Content }) => (
+    <dialog class="dlg" id={`project-${entry.id}`} aria-labelledby={`title-${entry.id}`}>
+      <div class="dlg-body">
+        <div class="dlg-top"><button type="button" class="close" data-close>Close</button></div>
+        <h2 class="dlg-title" id={`title-${entry.id}`}>{entry.data.title}</h2>
+        <p class="lede">{entry.data.summary}</p>
+        {entry.data.cover
+          ? <Image class="banner" src={entry.data.cover} alt={`Screenshot of ${entry.data.title}`} width={1600} height={1000} fit="cover" position="top" format="webp" quality={78} loading="lazy" />
+          : <img class="banner" src={`/covers/${entry.id}.svg`} alt={`Screenshot of ${entry.data.title}`} width="800" height="500" loading="lazy" />}
+        <div class="case">
+          <dl class="facts">
+            {entry.data.role && <><dt>Role</dt><dd>{entry.data.role}</dd></>}
+            {entry.data.year && <><dt>Year</dt><dd>{entry.data.year}</dd></>}
+            {entry.data.stack.length > 0 && <><dt>Stack</dt><dd>{entry.data.stack.join(', ')}</dd></>}
+            <dt>Links</dt>
+            <dd>{linkLabels.filter(([k]) => entry.data.links[k]).map(([k, label]) => <a href={entry.data.links[k]} target="_blank" rel="noopener noreferrer">{label}</a>)}</dd>
+          </dl>
+          <div class="prose"><Content /></div>
+        </div>
+      </div>
+    </dialog>
+  ))}
 </Base>
+
+<style>
+  .sub { margin: 2.6rem 0 1rem; font: 700 clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem)/1.2 var(--display); font-stretch: 90%; }
+
+  /* Case study window: a native <dialog>, so focus is trapped, Esc closes it, and focus returns to the book */
+  .dlg { width: min(62rem, calc(100% - 1.6rem)); max-height: calc(100dvh - 1.6rem); padding: 0; border: 2px solid var(--fg); background: var(--bg); color: var(--fg); overflow: auto; }
+  .dlg::backdrop { background: rgb(20 8 4 / 0.74); }
+  .dlg-body { padding: clamp(1.2rem, 4vw, 2.6rem); }
+  .dlg-top { display: flex; justify-content: flex-end; margin-bottom: 0.4rem; }
+  .close { font: 600 1rem var(--display); padding: 0.45rem 1.1rem; background: transparent; color: var(--fg); border: 2px solid var(--fg); cursor: pointer; }
+  .close:hover { background: var(--fg); color: var(--bg); }
+  .close:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+  .dlg-title { margin: 0; font: 800 clamp(2.2rem, 7vw, 4rem)/0.95 var(--display); font-stretch: 75%; letter-spacing: -0.03em; text-wrap: balance; }
+  .dlg .lede { margin-top: 1.2rem; }
+  .dlg .case .facts { top: 1rem; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+</style>
+
+<script>
+  /* previews: the active book lifts and its preview shows. Spines never move or resize, so the pointer cannot jitter between books. */
+  document.querySelectorAll<HTMLElement>('[data-shelf]').forEach((wrap) => {
+    const books = wrap.querySelectorAll<HTMLElement>('.shelf li');
+    const previews = wrap.querySelectorAll<HTMLElement>('.preview');
+    const activate = (id: string | undefined) => {
+      books.forEach((li) => li.classList.toggle('active', li.dataset.id === id));
+      previews.forEach((p) => { if (p.dataset.id === id) p.setAttribute('data-active', ''); else p.removeAttribute('data-active'); });
+    };
+    books.forEach((li) => {
+      li.addEventListener('pointerenter', () => activate(li.dataset.id));
+      li.addEventListener('focusin', () => activate(li.dataset.id));
+    });
+  });
+
+  /* case study windows */
+  const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog.dlg');
+  const hashFor = (id: string) => `#project-${id}`;
+  function openProject(id: string) {
+    const dlg = document.getElementById(`project-${id}`) as HTMLDialogElement | null;
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    history.replaceState(null, '', hashFor(id));
+  }
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) => btn.addEventListener('click', () => openProject(btn.dataset.open!)));
+  dialogs.forEach((dlg) => {
+    dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { if (location.hash.startsWith('#project-')) history.replaceState(null, '', `${location.pathname}#work`); });
+  });
+  if (location.hash.startsWith('#project-')) openProject(location.hash.slice('#project-'.length));
+</script>

@@ -1,57 +1,36 @@
 # CLAUDE.md
 
-Guide for AI agents (and humans) working in this repo. Read this first, then the docs it points to.
+Guide for AI agents working in this repo. **Read `STATE.md` first**, then this file.
+
+## Session budget
+The owner is on a limited plan. The repo is the memory; the chat is disposable. Work in small steps, commit after each step, and update `STATE.md` (done / next) at the end of every task. If an earlier run was cut off, check `git status` and clean stale state before doing anything else.
 
 ## What this repo is
-Sanjay Lagariya's **main portfolio site**, live at https://sanjaylagariya.vercel.app and hosted on Vercel. It is one half of a two-site setup:
-
-| Site | Repo | Role |
-|---|---|---|
-| **Portfolio** (this repo) | `Sanju2op/my-portfolio` | The showpiece: selected work, case studies, about, contact |
-| **Resume** | `Sanju2op/Sanju2op.github.io` | A one-page, printable resume with a PDF download, at https://sanju2op.github.io |
-
-The portfolio links to the resume; the resume links back to the portfolio for detail.
-
-## Status
-Live on `main`. Responsive for phone, tablet and desktop, with a book-spine project index ("the shelf") on tablet and desktop. Real content is arriving in pieces from the owner, so the site currently uses **dummy content** (a drawn portrait, generated project covers, written-out case studies and a bio). Nothing is highlighted as a placeholder on the page. `Docs/NEEDS.md` lists what is missing and where each dummy item lives. The screenshot pipeline is ready (`Docs/SCREENSHOTS.md`).
+Sanjay Lagariya's **portfolio**, live at https://sanjaylagariya.vercel.app (Vercel). It is a **single page**: hero, "Selected work" shelf of project books, About, and Say hi. Each project's case study opens in a native `<dialog>` window over the page (deep link `#project-<slug>`). The resume is a separate repo, `Sanju2op/Sanju2op.github.io` (https://sanju2op.github.io).
 
 ## Working agreement
-The owner has asked for continuous progress without approval for each step. Work through `Docs/TASKS.md` in order, keep `Docs/NEEDS.md` current, and note what was done and what is next in `Docs/TASKS.md` so a later session can continue. The owner gives feedback occasionally; act on it first.
+The owner wants continuous progress without approval for each step, dummy content where real content is missing, and a running list of what is needed. Real content arrives in pieces; the owner says "continue" when a session limit resets.
 
-## Read before changing anything
-- `Docs/TASKS.md` — phases, the improvement backlog, what is done and what is next
-- `Docs/NEEDS.md` — what the owner still needs to supply, and the dummy content register
-- `Docs/ARCHITECTURE.md` — repo layout, content model, hosting, domain, CI
-- `Docs/CONVENTIONS.md` — rules for content, git, accessibility, performance, agent skills
-- `Docs/DESIGN.md` — the visual system and how it relates to the resume site
-- `Docs/CONTENT.md` — project inventory, case study template, about-page facts
-- `Docs/SCREENSHOTS.md` — how real screenshots and photos are added
+## Docs (read only what the task needs)
+`STATE.md` resume point · `Docs/TASKS.md` backlog · `Docs/NEEDS.md` what the owner must supply and the dummy content register · `Docs/ARCHITECTURE.md` layout and pipeline · `Docs/DESIGN.md` · `Docs/CONVENTIONS.md` · `Docs/CONTENT.md` · `Docs/SCREENSHOTS.md`. Some of these still describe the old multi-page layout; see `STATE.md`.
 
 ## Commands
-```
-npm install
-npm run dev      # local dev server
-npm run build    # production build into dist/
-```
-Node 22.23.4 or newer is required (Astro 7). Dependency versions are pinned.
+`npm install`, `npm run dev`, `npm run build` (Node 22.23.4+, Astro 7, versions pinned).
 
 ## Deploying and checks
-- **Vercel** builds from GitHub. Every push to `main` is a production deploy; every other branch gets a preview URL. `vercel.json` sets `{ "framework": "astro" }`. A failed build never replaces the live site.
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs on every push and pull request and does not deploy. It builds, then checks: key pages and social images exist, the canonical URL is the primary domain, no phone number and no Google Fonts request is in the build; an axe-core accessibility audit (`scripts/a11y.py`) at phone and desktop widths fails on serious issues; and a Lighthouse budget (`scripts/lighthouse_check.py`) requires performance 85 and accessibility, best practices and SEO 95 on the home page and one case study.
-- Before changing layout or colours, run `scripts/a11y.py` locally (needs `npm install --no-save axe-core` and Playwright).
+Vercel deploys every push to `main` (`vercel.json`: framework astro, plus redirects from the old page URLs). GitHub Actions CI (`.github/workflows/ci.yml`) does not deploy; it builds and checks: key files, the case study windows, canonical URL, no phone number, no Google Fonts; axe-core accessibility (`scripts/a11y.py`: page, every window, 404, every theme); Lighthouse on the home page (performance 85, others 95).
 
 ## Hard rules
-1. **Dummy content is allowed, but must be tracked.** Write it to read naturally, avoid invented hard numbers, never make claims that could embarrass the owner, mark it (`dummy: true` in MDX, a `// DUMMY` comment in data files) and list it in `Docs/NEEDS.md`. Do not show placeholder outlines or "coming soon" notes on the page.
-2. Real facts the owner has stated (jobs, dates, education, links) must stay accurate. Do not invent awards, employers, metrics or quotes from named people.
-3. Project content lives in `src/content/projects/*.mdx`; site-wide facts live in `src/data/site.ts`. Do not hard-code copy in page files.
-4. No emoji headings, no cards inside cards, no gradient-blob hero, no terminal or command-line styling. The owner dislikes the terminal look.
-5. Never put the owner's phone number or other private details on the site or in commits. The CI check fails the build if one appears.
-6. Default look is the book cloth theme: ivory (`#FAF9F5`) on clay (`#A94E32`). Body text must keep 4.5:1 contrast or better.
-7. Every layout change must be checked at phone (390 px), tablet (820 px) and desktop (1366 px) widths, with no horizontal scrolling, and the shelf's open state checked at 768, 1024 and 1600 px.
-8. Fonts are self-hosted through `@fontsource-variable/*`. Do not add Google Fonts or other third-party font links. Keep the two `<link rel="preload">` tags in `Base.astro`; without them the headline shifts layout when the font loads.
-9. Domain changes are made in the Vercel dashboard or connector. If the primary domain changes, update `site` in `astro.config.mjs`, the sitemap line in `public/robots.txt`, and the canonical check in `ci.yml`.
-10. Do not add Next.js, Tailwind, PostCSS or shadcn files back. A leftover `postcss.config.mjs` breaks the Astro build.
-11. Do not commit large binaries or spare files. Image files are uploaded by the owner, not by agents.
+1. Dummy content is allowed but must be tracked (`dummy: true` in MDX, `// DUMMY` in data files, listed in `Docs/NEEDS.md`). Nothing may look like a placeholder on the page.
+2. Never invent facts the owner has not stated (jobs, dates, awards, metrics, quotes from named people).
+3. Content lives in `src/content/projects/*.mdx` and `src/data/site.ts`, not in page files.
+4. Look: book cloth (ivory `#FAF9F5` on clay `#A94E32`) plus five other themes; 4.5:1 contrast everywhere. No emoji headings, no cards inside cards, no terminal styling.
+5. The shelf must never change size or position on hover (that caused a jitter bug); only the lift and the preview change.
+6. No phone number or private details anywhere. CI checks this.
+7. Fonts are self-hosted (`@fontsource-variable/*`) with two preloads in `Base.astro`; no third-party font links.
+8. Check layout changes at 390, 820 and 1366 px with no horizontal scroll.
+9. Do not re-add Next.js, Tailwind or PostCSS config. Do not commit large binaries; the owner uploads images (`Docs/SCREENSHOTS.md`).
+10. Domain changes happen in Vercel; then update `astro.config.mjs`, `public/robots.txt` and `ci.yml`.
 
 ## Skills
-Project skills live in `.agents/skills/`. Use `frontend-design` (present in this repo) for UI work.
+`.agents/skills/frontend-design` for UI work.
