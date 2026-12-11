@@ -33,7 +33,9 @@ For each of the three featured projects:
 Smaller items:
 - [ ] Music App: one screenshot and a sentence on what it does
 - [ ] Template replicas: which four templates they copy (optional)
-- [ ] Any other project worth adding (public repos only): `freelancerhub`, Streak Tracker, Ludo 10X are candidates; say which to include
+- [x] Streak Tracker, Ludo 10X, Watchlist Companion and the portfolio itself are on the shelf (Dec 2026). Open: say if `freelancerhub` should be added too
+- [ ] Watchlist Companion: what it does and its stack, plus a way for visitors to try it (the live app needs an ID and password)
+- [ ] Ludo 10X and Streak Tracker: confirm the descriptions (taken from their READMEs) and add a screenshot each. The Ludo 10X repo is private, so it has no Code link
 
 ## D. Accounts and links (only when the dummy content is replaced)
 - [ ] Update GitHub profile and LinkedIn to link to https://sanjaylagariya.vercel.app and the resume
@@ -62,6 +64,7 @@ Everything below is placeholder and should be replaced. Update this table when s
 | Project cover images | `src/pages/covers/[slug].svg.ts`; `mock` in each MDX | Real screenshots; set `cover:` in each MDX and remove `mock` (see `Docs/SCREENSHOTS.md`) |
 | Case study text (problem, what I built, what was hard, result), role, year | `src/content/projects/testimonials-system.mdx`, `upwork-clone.mdx`, `keyboard-shop.mdx` | Your own words and facts; then remove `dummy: true` |
 | Music App and Template replicas role lines | `music-app.mdx`, `template-replicas.mdx` | Real details; then remove `dummy: true` |
+| Watchlist Companion text | `watchlist-companion.mdx` | A real description; then remove `dummy: true` |
 | About bio | `bio` in `src/data/site.ts` | Your real bio |
 
 Resume dummy items are listed in the resume repo's `Docs/NEEDS.md`.

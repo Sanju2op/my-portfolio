@@ -3,7 +3,13 @@
 The repo is the memory; the chat is disposable. Read this file first in any new session.
 
 ## Resume point
-The portfolio is now a **single page** (hero, Selected work shelf, About, Say hi) with case studies in native dialog windows. The shelf no longer jitters: spines never move or resize; the active one lifts and a preview below changes. This was pushed in the latest commit and tested locally (layout at 6 widths, a pointer sweep, dialogs by keyboard, mouse, backdrop and deep link, axe in every theme and every window). **First action next session: confirm CI and Vercel are green for the newest commit** (see "Check deploys" below). If red, fix that before anything else.
+The portfolio is a **single page** (hero, Selected work shelf, About, Say hi) with case studies in native dialog windows. The shelf does not jitter: spines never move or resize; the active one lifts and a preview below changes. **First action next session: confirm CI and Vercel are green for the newest commit** (see "Check deploys" below). If red, fix that before anything else.
+
+### Done (Dec 2026)
+- Added four projects to the shelf: Ludo 10X (live: ludo-10x.vercel.app, private repo so no Code link), Streak Tracker (live + code), Watchlist Companion (live, needs an ID and password; text is DUMMY, `dummy: true`), Portfolio site (code only). Files: `src/content/projects/{ludo-10x,streak-tracker,watchlist-companion,portfolio-site}.mdx`. Text comes from the project READMEs; no role or year, because the owner has not stated them.
+- Sort order: the three apps use `order: 0.1`, `0.2`, `0.3` so they come before the existing projects (orders 1 to 5); Portfolio site is `order: 9`. Nine books fit the shelf (checked at 390, 820 and 1366 px: no horizontal scroll, labels fit, axe passed against the dev server).
+- The resume repo (`Sanju2op/Sanju2op.github.io`) already lists the same four projects.
+- Note: in a sandbox with a fresh `npm install`, `npm run build` failed on an untouched `main` ("Cannot find the built path for ... Base.astro?astro&type=script"), while the live Vercel site is the current single page. If CI or Vercel is red, look at this first (transitive dependency drift; there is no lockfile).
 
 ## Check deploys (small commands)
 ```
@@ -20,11 +26,12 @@ EOF
 The GitHub API is rate limited from the sandbox; the loop retries.
 
 ## Next small tasks (one at a time, commit after each)
-1. Confirm deploys are green (above).
+1. Confirm deploys are green (above), and that the four new books show on https://sanjaylagariya.vercel.app.
 2. Doc debt: `Docs/ARCHITECTURE.md`, `Docs/DESIGN.md`, `Docs/CONVENTIONS.md`, `Docs/SCREENSHOTS.md` still describe the old multi-page layout (`/projects/[slug]`, per-project social images, shelf that expands). Update them to: single page, dialogs, jitter-free shelf. Also delete now-unused CSS in `src/styles/global.css` (`.projects`, `.cover`, `.pager`, `.case` sidebar rules still used by the dialog; keep `.facts`, `.banner`, `.prose`, `.case`).
 3. Delete the files that the single page replaced, if still present: `src/pages/about.astro`, `src/pages/contact.astro`, `src/pages/projects/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/og/[slug].png.ts`.
-4. Shelf polish: spines are at most 8.5 rem wide, so five books fill only the left two thirds of the shelf on desktop; consider wider spines or centring.
-5. See `Docs/TASKS.md` for the rest and `Docs/NEEDS.md` for what the owner must supply.
+4. Shelf polish: spines are at most 8.5 rem wide, so on desktop the books may not fill the shelf; consider wider spines or centring.
+5. When the owner supplies it: real Watchlist Companion description, screenshots for the new projects (`Docs/SCREENSHOTS.md`).
+6. See `Docs/TASKS.md` for the rest and `Docs/NEEDS.md` for what the owner must supply.
 
 ## Session rules (free plan, limited budget)
 - Work in small steps. Run targeted commands, not full rebuilds, unless the task needs it.
