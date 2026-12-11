@@ -9,7 +9,7 @@ The portfolio is a **single page** (hero, Selected work shelf, About, Say hi) wi
 - Added four projects to the shelf: Ludo 10X (live: ludo-10x.vercel.app, private repo so no Code link), Streak Tracker (live + code), Watchlist Companion (live, needs an ID and password; text is DUMMY, `dummy: true`), Portfolio site (code only). Files: `src/content/projects/{ludo-10x,streak-tracker,watchlist-companion,portfolio-site}.mdx`. Text comes from the project READMEs; no role or year, because the owner has not stated them.
 - Sort order: the three apps use `order: 0.1`, `0.2`, `0.3` so they come before the existing projects (orders 1 to 5); Portfolio site is `order: 9`. Nine books fit the shelf (checked at 390, 820 and 1366 px: no horizontal scroll, labels fit, axe passed against the dev server).
 - The resume repo (`Sanju2op/Sanju2op.github.io`) already lists the same four projects.
-- Note: in a sandbox with a fresh `npm install`, `npm run build` failed on an untouched `main` ("Cannot find the built path for ... Base.astro?astro&type=script"), while the live Vercel site is the current single page. If CI or Vercel is red, look at this first (transitive dependency drift; there is no lockfile).
+- **Build was red on GitHub Actions** ("Cannot find the built path for /src/layouts/Base.astro?astro&type=script&index=0&lang.ts" while rendering /404). Cause: the floating transitive dependency `@astrojs/vite-plugin-astro` 0.1.5 (there is no lockfile). Fix: `overrides` in `package.json` pins it to 0.1.3, the version Astro 7.4.12 asks for; verified with a fresh `npm install` and `npm run build` (all required files present, axe passed). Remove the override only after checking that a newer plugin builds.
 
 ## Check deploys (small commands)
 ```
