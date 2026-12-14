@@ -9,6 +9,10 @@ Status: [ ] still needed, [x] received and applied.
 - It is **not visible** on the site (no dashed outlines or notes). It is tracked here and, for projects, with `dummy: true` in the MDX frontmatter.
 - Do not post the portfolio or resume anywhere (LinkedIn, applications, profiles) until the dummy items below are replaced.
 
+## Rules you set (14 Dec 2026)
+- No RAG, LangChain, LangGraph, vector databases or evals until a live project of yours uses them.
+- Once an AI project is live, it goes first on both sites (see `Docs/ADD-PROJECT.md`).
+
 ## A. About you
 - [ ] A real portrait photo (portrait orientation, at least 1200 px tall, good light, plain background). Replaces the drawn placeholder
 - [ ] Bio: 3 to 4 plain sentences in your own words (who you are, what you like building, what you want next)
@@ -16,26 +20,31 @@ Status: [ ] still needed, [x] received and applied.
 - [ ] Preferred contact method, if not email
 
 ## B. Experience (used on the portfolio and the resume)
+- [x] The five DI Solutions bullets and the AI workflow skills (received 14 Dec 2026)
 - [ ] Your real job title at DI Solutions
-- [ ] 2 to 3 real bullet points for DI Solutions: what you build, with which tools, and any result you can share (speed, users, time saved). One line each
 - [ ] Confirm the dates: intern from Dec 2025, employee from Jun 2026
 - [ ] MCA start and end months; BCA years (for example 2021 to 2024)
 - [ ] Any certifications or courses worth listing (optional)
 
-## C. Projects (Testimonials system, Upwork Clone, Keyboard Shop first)
-For each of the three featured projects:
+## C. Projects
+On the shelf now: Streak Deck, Ludo 10X, Watchlist Companion, Testimonials system, Upwork Clone, Keyboard Shop (the portfolio itself is not a book; Music App and Template replicas were removed).
+
+For each of the three older projects (Testimonials system, Upwork Clone, Keyboard Shop):
 - [ ] 3 real screenshots: overview, one key screen, one detail (PNG or JPG, at least 1600 px wide). **How to add them: see `Docs/SCREENSHOTS.md`** (upload to `src/assets/shots/`, then one line in the project file). The site resizes them and converts them to WebP by itself
 - [ ] A live link, or confirm "code only"
 - [ ] Your role (solo or team size) and the year
 - [ ] Confirm the tech stack (the Upwork Clone and Keyboard Shop stacks are not stated yet)
 - [ ] Your own words for: the problem, what you built, one hard part, the result (real numbers if you have them)
 
-Smaller items:
-- [ ] Music App: one screenshot and a sentence on what it does
-- [ ] Template replicas: which four templates they copy (optional)
-- [x] Streak Tracker, Ludo 10X, Watchlist Companion and the portfolio itself are on the shelf (Dec 2026). Open: say if `freelancerhub` should be added too
-- [ ] Watchlist Companion: what it does and its stack, plus a way for visitors to try it (the live app needs an ID and password)
-- [ ] Ludo 10X and Streak Tracker: confirm the descriptions (taken from their READMEs) and add a screenshot each. The Ludo 10X repo is private, so it has no Code link
+Watchlist Companion (most important, visitors cannot sign in):
+- [ ] The repo name and owner (it is not visible under `Sanju2op`), so a "How I built it with AI" note can be written from its plan files and commits
+- [ ] What it does and its stack
+- [ ] Real screenshots (visitors cannot get past the sign-in)
+- [ ] Later: access for visitors; the demo login is on the resume only
+
+Streak Deck and Ludo 10X:
+- [ ] Confirm the descriptions (taken from their READMEs) and add a screenshot each. The Ludo 10X repo is private, so it has no Code link
+- [ ] Optional: say if `freelancerhub` should be added too
 
 ## D. Accounts and links (only when the dummy content is replaced)
 - [ ] Update GitHub profile and LinkedIn to link to https://sanjaylagariya.vercel.app and the resume
@@ -45,8 +54,8 @@ Smaller items:
 
 ## E. Actions only you can do (no tool can)
 - [ ] Vercel: remove the old domain `my-portfolio-vert-gamma.vercel.app` (my-portfolio → Settings → Domains → Remove)
-- [ ] GitHub: delete the branch `astro-rewrite` in `my-portfolio`
-- [ ] GitHub: delete the branch `terminal-style` in `Sanju2op.github.io` (it contains the removed phone number)
+- [ ] GitHub: delete the branches `astro-rewrite` and `ai-positioning` in `my-portfolio`
+- [ ] GitHub: delete the branches `terminal-style` and `ai-positioning` in `Sanju2op.github.io` (`terminal-style` contains the removed phone number)
 - [ ] Upload image files (screenshots, photo) to GitHub yourself; the tools used here can only write text files
 
 ## F. Optional extras
@@ -63,8 +72,7 @@ Everything below is placeholder and should be replaced. Update this table when s
 | Portrait | `src/pages/portrait.svg.ts`, used on home and About | A real photo (see `Docs/SCREENSHOTS.md` for the upload steps; the two `<img>` tags then use `astro:assets`) |
 | Project cover images | `src/pages/covers/[slug].svg.ts`; `mock` in each MDX | Real screenshots; set `cover:` in each MDX and remove `mock` (see `Docs/SCREENSHOTS.md`) |
 | Case study text (problem, what I built, what was hard, result), role, year | `src/content/projects/testimonials-system.mdx`, `upwork-clone.mdx`, `keyboard-shop.mdx` | Your own words and facts; then remove `dummy: true` |
-| Music App and Template replicas role lines | `music-app.mdx`, `template-replicas.mdx` | Real details; then remove `dummy: true` |
-| Watchlist Companion text | `watchlist-companion.mdx` | A real description; then remove `dummy: true` |
+| Watchlist Companion text | `watchlist-companion.mdx` | A real description and a "How I built it with AI" note; then remove `dummy: true` |
 | About bio | `bio` in `src/data/site.ts` | Your real bio |
 
-Resume dummy items are listed in the resume repo's `Docs/NEEDS.md`.
+Resume placeholders are listed in the resume repo's `Docs/NEEDS.md`.
