@@ -22,14 +22,15 @@ export const bio = [
   'Outside work I keep building small projects to try ideas quickly. This site is one of them.',
 ];
 
+// Do not list RAG, LangChain, LangGraph, vector databases or evals until a live project of the owner uses them.
 export const skills: [string, string][] = [
   ['Front end', 'React, Next.js, Flutter, Bootstrap, Tailwind CSS'],
   ['Back end', 'Node.js, Express'],
   ['Databases', 'MongoDB, MySQL'],
-  ['Languages', 'JavaScript, TypeScript, Java, Dart'],
-  ['Tools', 'Git, GitHub'],
+  ['Languages', 'JavaScript, TypeScript, Java, Dart, SQL'],
+  ['Tools', 'Git, GitHub, Vercel, Linux and hosting (basics)'],
   ['AI agents', 'Claude Code (primary), Codex, Antigravity'],
-  ['AI methods', 'Superpowers skills, spec and plan files in markdown, step-by-step execution, review and testing'],
+  ['AI methods', 'Superpowers skills, MCP, spec and plan files in markdown, step-by-step execution, review and testing'],
 ];
 
 export const howIBuild = [

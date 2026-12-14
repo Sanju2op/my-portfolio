@@ -9,11 +9,16 @@ The portfolio is a **single page** (hero, Selected work shelf, About, Say hi) wi
 - On `main`: three live apps on the shelf (Ludo 10X, Streak Tracker, Watchlist Companion); the portfolio is deliberately not a book on its own shelf (self-referencing); the build fix `overrides` in `package.json` pins `@astrojs/vite-plugin-astro` to 0.1.3 (0.1.5 broke the build with "Cannot find the built path for ... Base.astro?astro&type=script"; there is no lockfile, so remove the override only after checking that a newer plugin builds).
 - On branch `ai-positioning` (checked: build ok, axe passed, no horizontal scroll at 390, 820 and 1366 px, six books):
   - Hero line: "I build web apps end to end, steering AI agents like Claude Code from plan to working product."
-  - About: new "How I build" block (four steps) from `howIBuild` in `src/data/site.ts`; "What I work with" matches the resume, with "AI agents" and "AI methods" rows; DI Solutions timeline note updated.
+  - About: new "How I build" block (four steps) from `howIBuild` in `src/data/site.ts`; "What I work with" matches the resume (now with SQL, MCP, Vercel, Linux and hosting (basics)); DI Solutions timeline note updated.
   - Meta description and the social image's second line ("Full-stack developer · builds with AI agents").
   - Streak Tracker renamed Streak Deck: `streak-deck.mdx` replaces `streak-tracker.mdx` (the old `#project-streak-tracker` link no longer works). The GitHub repo is still `streak-tracker-flutter`.
-  - Order values: Streak Deck 0.1, Ludo 10X 0.2, Watchlist Companion 0.3, then Testimonials 1, Upwork Clone 2, Keyboard Shop 3. Music App and Template replicas deleted.
+  - Order values: Streak Deck 0.1, Ludo 10X 0.2, Watchlist Companion 0.3, then Testimonials 1, Upwork Clone 2, Keyboard Shop 3. Music App and Template replicas deleted. Testimonials keeps its current description (no AI features are built yet).
   - "How I built it with AI" notes added to Streak Deck and Ludo 10X, from their repos: Streak Deck has `docs/ARCHITECTURE.md`, `CONVENTIONS.md`, `TODO.md` (phased tasks, session notes, numbered bugs), `MEMORY.md` and a screenshots folder; Ludo 10X has `STATE.md`, an audit doc, a production checklist and CI on every push.
+  - `Docs/ADD-PROJECT.md`: a new project is one new MDX file (links, stack and the "How I built it with AI" section in it); skills are in `src/data/site.ts`.
+
+### Rules from the owner (14 Dec 2026)
+- Do not list RAG, LangChain, LangGraph, vector databases or evals anywhere until a live project of the owner uses them.
+- Once an AI project is live, show it first on both sites (lowest `order` here).
 
 ### Placeholders (tracked in `Docs/NEEDS.md`)
 - Watchlist Companion: text is DUMMY (`dummy: true`); needs a real description, its stack, a "How I built it with AI" note and real screenshots. The repo is not visible under `Sanju2op`; ask for its name and owner. The sign-in blocks visitors, so screenshots matter. The tools used here write text only, so the owner uploads images to `src/assets/shots/` (see `Docs/SCREENSHOTS.md`).
