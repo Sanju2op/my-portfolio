@@ -3,7 +3,7 @@ title: Ludo 10X
 summary: A Flutter Ludo game with a 1 to 10 dice mode, a Roulette mode with items, and bots, playable on Android and in the browser.
 stack: [Flutter, Dart]
 links: { live: 'https://ludo-10x.vercel.app' }
-order: 0.1
+order: 0.2
 mock: grid
 ---
 ## What it is
@@ -17,3 +17,6 @@ An open-source, modernised Ludo game built with Flutter. It adds a 1 to 10 dice 
 
 ## What I built
 The rules and game modes, the animated board with tile-by-tile token hops, safe tiles and turn highlights, and the bots. The board fills the width of a phone screen, and a web build of the game runs at the live link above.
+
+## How I built it with AI
+The repo is set up so an agent can pick the work up in a new session. A `STATE.md` file holds the resume point and a log of what is fixed. An audit document lists the findings, and a production checklist lists the launch work. Work goes in small steps, one task at a time, and a CI workflow runs analysis, tests and the web build on every push. Bugs from the audit and from screenshots of the game on my own devices became numbered fixes.

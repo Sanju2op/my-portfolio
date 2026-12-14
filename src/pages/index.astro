@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
-import { site, bio, skills, timeline } from '../data/site';
+import { site, bio, skills, timeline, howIBuild } from '../data/site';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const entries = await Promise.all(all.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
@@ -33,7 +33,7 @@ const jsonLd = [
       <h1>{site.name}</h1>
       <p class="role">{site.role} at {site.employer}</p>
       <div class="intro">
-        <p class="lede">I build web apps from the React screens to the Node and Express code and the database behind them.</p>
+        <p class="lede">I build web apps end to end, steering AI agents like Claude Code from plan to working product.</p>
         <p>Pick a book from the shelf below to preview a project, then open it to read how it was built.</p>
         <div class="cta">
           <a class="btn solid" href="#work">See my projects</a>
@@ -53,6 +53,10 @@ const jsonLd = [
     <h2 id="about-h">About</h2>
     <p class="lede">I am a full-stack developer based in Gujarat, India, working at {site.employer}.</p>
     {bio.map((para) => <p>{para}</p>)}
+    <h3 class="sub">How I build</h3>
+    <dl class="timeline">
+      {howIBuild.map((t) => <><dt>{t.when}</dt><dd><strong>{t.what}</strong><span>{t.note}</span></dd></>)}
+    </dl>
     <h3 class="sub">Where I’ve been</h3>
     <dl class="timeline">
       {timeline.map((t) => <><dt>{t.when}</dt><dd><strong>{t.what}</strong>{t.note && <span>{t.note}</span>}</dd></>)}
