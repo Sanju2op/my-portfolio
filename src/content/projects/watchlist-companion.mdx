@@ -1,9 +1,27 @@
 ---
 title: Watchlist Companion
-summary: A watchlist web app hosted on Vercel. The live app sits behind a sign-in.
+summary: A private companion to IMDb that captures titles into an inbox, tracks episode progress, and lets an AI assistant run your watchlist for you.
+stack: [Next.js, React, TypeScript, Tailwind CSS, Radix UI, Drizzle ORM, Turso, TMDB API, MCP, Vitest, Playwright]
 links: { live: 'https://watchlist-companion.vercel.app' }
-order: 0.3
+order: 0.1
 mock: list
-dummy: true
 ---
-A watchlist companion web app. The live app is behind a sign-in, so it opens with an ID and password.
+## What it is
+IMDb has no watchlist API and forbids scraping, so a watchlist tool has to work around that. You paste an IMDb link or a title name, it lands in an Inbox, and you sort it into lists in batches. For series it tracks exactly which episode you are on. The app also exposes itself over MCP, so Claude can add titles, mark episodes watched and answer "what should I watch tonight?" without you opening the app.
+
+## Features
+- Capture from an IMDb link, a title name, or an IMDb or Letterboxd export file. A re-import shows what is new and never deletes your data.
+- Episode tracking: mark a season, mark through an episode, or mark everything released. Shows that TMDB lumps into one huge season (many anime) switch to TVmaze's real seasons automatically.
+- Lists, tags, ratings, rewatch counts and an activity history.
+- "Tonight" and Explore suggest titles from your own library and from outside it, using your taste. Every suggestion says why it was picked.
+- MCP server with about 30 tools. Claude connects through OAuth, and other apps can use personal access tokens.
+- Accounts with invite-only sign-up and an admin panel. A read-only-style demo login lets visitors try the app without reaching admin features.
+- Installable as a phone app, with an offline page, push reminders for new episodes, and loading skeletons on every page.
+- Seven visual styles (Noir is the default) and six accent colours, in light and dark.
+- Each user's data is kept separate. Titles and episodes are stored once and shared.
+
+## What I built
+The product, the data model and the AI connection, directed end to end. That covers the TMDB and TVmaze data layer, the recommender, the MCP server, the web app and the deployment on Vercel with Turso. Business rules live in a separate domain layer. That layer, the MCP tools and the web pages all share the same operations, so the AI and the UI cannot disagree.
+
+## How I built it with AI
+Claude wrote all the code, and I acted as the product owner and reviewer. The repo is the memory. A `PLAN.md` holds the product plan and domain rules, `AGENTS.md` holds numbered engineering rules, and `STATE.md` and `TASKS.md` hold the resume point and milestone checklists. Every session starts by reading them and ends by updating them, committing and pushing. I could hit a usage limit, say "continue" and lose nothing. When I gave feedback, my prompts went into a log word for word with a requirement checklist, and each item was ticked off when it shipped. UI work followed a one-page-at-a-time loop with design tokens and shadcn-style components, so the look stayed consistent. Each change went on its own branch and was merged only when lint, type checks, build, formatting, about 1,970 unit tests and 88 end-to-end browser tests all passed. After each merge I checked the Vercel deploy.

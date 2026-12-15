@@ -11,7 +11,7 @@ Status: [ ] still needed, [x] received and applied.
 
 ## Rules you set (14 Dec 2026)
 - No RAG, LangChain, LangGraph, vector databases or evals until a live project of yours uses them.
-- Once an AI project is live, it goes first on both sites (see `Docs/ADD-PROJECT.md`).
+- Once an AI project is live, it goes first on both sites (see `Docs/ADD-PROJECT.md`). Shelf order now: Watchlist Companion, Ludo 10X, Streak Deck, Testimonials, Upwork Clone, Keyboard Shop (best first, least recently updated last).
 
 ## A. About you
 - [ ] A real portrait photo (portrait orientation, at least 1200 px tall, good light, plain background). Replaces the drawn placeholder
@@ -27,20 +27,21 @@ Status: [ ] still needed, [x] received and applied.
 - [ ] Any certifications or courses worth listing (optional)
 
 ## C. Projects
-On the shelf now: Streak Deck, Ludo 10X, Watchlist Companion, Testimonials system, Upwork Clone, Keyboard Shop (the portfolio itself is not a book; Music App and Template replicas were removed).
+On the shelf now: Watchlist Companion, Ludo 10X, Streak Deck, Testimonials system, Upwork Clone, Keyboard Shop (the portfolio itself is not a book; Music App and Template replicas were removed).
 
 For each of the three older projects (Testimonials system, Upwork Clone, Keyboard Shop):
 - [ ] 3 real screenshots: overview, one key screen, one detail (PNG or JPG, at least 1600 px wide). **How to add them: see `Docs/SCREENSHOTS.md`** (upload to `src/assets/shots/`, then one line in the project file). The site resizes them and converts them to WebP by itself
-- [ ] A live link, or confirm "code only"
+- [ ] A live link, or confirm "code only" (`major-project-mern` has a Vercel homepage: https://major-project-mern.vercel.app)
 - [ ] Your role (solo or team size) and the year
 - [ ] Confirm the tech stack (the Upwork Clone and Keyboard Shop stacks are not stated yet)
 - [ ] Your own words for: the problem, what you built, one hard part, the result (real numbers if you have them)
 
-Watchlist Companion (most important, visitors cannot sign in):
-- [ ] The repo name and owner (it is not visible under `Sanju2op`), so a "How I built it with AI" note can be written from its plan files and commits
-- [ ] What it does and its stack
+Watchlist Companion:
+- [x] Case study text (received 14 Dec 2026)
+- [ ] The repo URL for a Code link (it is not visible under `Sanju2op`)
 - [ ] Real screenshots (visitors cannot get past the sign-in)
-- [ ] Later: access for visitors; the demo login is on the resume only
+- [ ] Recheck the test counts in the "How I built it with AI" note (about 1,970 unit and 88 end-to-end tests) before publishing
+- [ ] Decide if the demo login should also appear on the portfolio (it is on the resume only)
 
 Streak Deck and Ludo 10X:
 - [ ] Confirm the descriptions (taken from their READMEs) and add a screenshot each. The Ludo 10X repo is private, so it has no Code link
@@ -72,7 +73,6 @@ Everything below is placeholder and should be replaced. Update this table when s
 | Portrait | `src/pages/portrait.svg.ts`, used on home and About | A real photo (see `Docs/SCREENSHOTS.md` for the upload steps; the two `<img>` tags then use `astro:assets`) |
 | Project cover images | `src/pages/covers/[slug].svg.ts`; `mock` in each MDX | Real screenshots; set `cover:` in each MDX and remove `mock` (see `Docs/SCREENSHOTS.md`) |
 | Case study text (problem, what I built, what was hard, result), role, year | `src/content/projects/testimonials-system.mdx`, `upwork-clone.mdx`, `keyboard-shop.mdx` | Your own words and facts; then remove `dummy: true` |
-| Watchlist Companion text | `watchlist-companion.mdx` | A real description and a "How I built it with AI" note; then remove `dummy: true` |
 | About bio | `bio` in `src/data/site.ts` | Your real bio |
 
 Resume placeholders are listed in the resume repo's `Docs/NEEDS.md`.
