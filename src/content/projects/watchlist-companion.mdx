@@ -4,7 +4,7 @@ summary: A private companion to IMDb that captures titles into an inbox, tracks 
 stack: [Next.js, React, TypeScript, Tailwind CSS, Radix UI, Drizzle ORM, Turso, TMDB API, MCP, Vitest, Playwright]
 links: { live: 'https://watchlist-companion.vercel.app' }
 order: 0.1
-mock: list
+cover: ../../assets/shots/watchlist-dashboard.webp
 ---
 ## What it is
 IMDb has no watchlist API and forbids scraping, so a watchlist tool has to work around that. You paste an IMDb link or a title name, it lands in an Inbox, and you sort it into lists in batches. For series it tracks exactly which episode you are on. The app also exposes itself over MCP, so Claude can add titles, mark episodes watched and answer "what should I watch tonight?" without you opening the app.
@@ -19,6 +19,23 @@ IMDb has no watchlist API and forbids scraping, so a watchlist tool has to work 
 - Installable as a phone app, with an offline page, push reminders for new episodes, and loading skeletons on every page.
 - Seven visual styles (Noir is the default) and six accent colours, in light and dark.
 - Each user's data is kept separate. Titles and episodes are stored once and shared.
+
+## Screenshots
+![The Inbox, where captured titles wait to be sorted into lists](../../assets/shots/watchlist-inbox.webp)
+
+![A series page with the exact episode progress and which season is next](../../assets/shots/watchlist-series-progress.webp)
+
+![The Tonight page suggesting titles, each with the reason it was picked](../../assets/shots/watchlist-tonight.webp)
+
+![The Connect an AI app page with the MCP server address and setup steps for Claude, ChatGPT and Gemini](../../assets/shots/watchlist-connect-ai.webp)
+
+![The Stats page with watch time, monthly activity and top genres](../../assets/shots/watchlist-stats.webp)
+
+![The dashboard in three visual styles: Noir light, Obsidian dark and Soft light](../../assets/shots/watchlist-themes.webp)
+
+![The phone layout: dashboard, Tonight, series progress and Connect an AI app](../../assets/shots/watchlist-phone.webp)
+
+The screenshots use a demo library of 26 well-known titles. Poster images are not shown, so cards use the app's "No poster" tile.
 
 ## What I built
 The product, the data model and the AI connection, directed end to end. That covers the TMDB and TVmaze data layer, the recommender, the MCP server, the web app and the deployment on Vercel with Turso. Business rules live in a separate domain layer. That layer, the MCP tools and the web pages all share the same operations, so the AI and the UI cannot disagree.
