@@ -1,0 +1,18 @@
+{
+  "streak": {
+    "url": "https://streakdeck.vercel.app",
+    "steps": [
+      { "shot": "01-start" },
+      { "semantics": true },
+      { "shot": "02-semantics" }
+    ]
+  },
+  "ludo": {
+    "url": "https://ludo-10x.vercel.app",
+    "steps": [
+      { "shot": "01-start" },
+      { "semantics": true },
+      { "shot": "02-semantics" }
+    ]
+  }
+}
