@@ -1,30 +1,20 @@
 {
-  "streak-form": {
+  "streak-color": {
     "url": "https://streakdeck.vercel.app",
-    "steps": [
-      { "semantics": true },
-      { "click": "Add Counter" },
-      { "wait": 2000 },
-      { "shot": "01-form" }
-    ]
+    "steps": [{ "semantics": true }, { "click": "Add Counter" }, { "tap": [338, 486] }, { "shot": "01-colors" }]
   },
-  "ludo10x": {
+  "ludomid": {
     "url": "https://ludo-10x.vercel.app",
     "steps": [
-      { "semantics": true },
-      { "click": "Play 10X" },
-      { "wait": 5000 },
-      { "shot": "01-board" }
+      { "semantics": true }, { "click": "Play 10X" }, { "wait": 4000 },
+      { "repeat": 14, "do": [{ "tap": [30, 642], "after": 2500 }, { "tap": [56, 490], "after": 2500 }] },
+      { "shot": "turn-a" },
+      { "repeat": 14, "do": [{ "tap": [30, 642], "after": 2500 }, { "tap": [56, 490], "after": 2500 }] },
+      { "shot": "turn-b" }
     ]
   },
   "ludoroulette": {
     "url": "https://ludo-10x.vercel.app",
-    "steps": [
-      { "semantics": true },
-      { "click": "Roulette" },
-      { "click": "Play" },
-      { "wait": 5000 },
-      { "shot": "01-board" }
-    ]
+    "steps": [{ "semantics": true }, { "click": "Roulette" }, { "click": "Play Roulette" }, { "wait": 5000 }, { "shot": "01-board" }]
   }
 }
