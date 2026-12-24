@@ -1,0 +1,8 @@
+28,28 40x40 button | ''
+369,28 42x42 button | ''
+195,454 146x25 flt-semantics | 'No counters yet'
+195,484 191x20 flt-semantics | 'Tap + to add your first counter'
+195,534 158x32 button | 'Add Counter'
+65,816 130x53 button | 'Counters\nTab 1 of 3'
+195,816 130x53 button | 'Calendar\nTab 2 of 3'
+325,816 130x53 button | 'Settings\nTab 3 of 3'
