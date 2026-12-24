@@ -4,8 +4,6 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/unpack-shots.mjs",
-    "predev": "node scripts/unpack-shots.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"
