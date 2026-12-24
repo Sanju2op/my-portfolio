@@ -1,0 +1,39 @@
+# Turns the screenshots on this branch into images on main, after a test build.
+name: publish-screenshots
+on:
+  push:
+    branches: [screenshots]
+    paths: ['publish/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: screenshots
+          path: .shots
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          pip install pillow
+          cp .shots/publish/publish.py /tmp/publish.py
+          mv .shots /tmp/shots
+          python /tmp/publish.py /tmp/shots/shots-raw
+      - run: npm install --no-audit --no-fund && npm run build
+      - run: |
+          git config user.name "Sanjay Lagariya"
+          git config user.email "120462833+Sanju2op@users.noreply.github.com"
+          git add -A src/assets/shots src/content/projects package.json vercel.json STATE.md Docs scripts
+          git add -u
+          git commit -m "Portfolio: Streak Deck and Ludo 10X screenshots; Watchlist images as normal files; remove the zip workaround"
+          git push origin HEAD:main
