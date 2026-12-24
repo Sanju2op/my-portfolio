@@ -1,18 +1,30 @@
 {
-  "streak": {
+  "streak-form": {
     "url": "https://streakdeck.vercel.app",
     "steps": [
-      { "shot": "01-start" },
       { "semantics": true },
-      { "shot": "02-semantics" }
+      { "click": "Add Counter" },
+      { "wait": 2000 },
+      { "shot": "01-form" }
     ]
   },
-  "ludo": {
+  "ludo10x": {
     "url": "https://ludo-10x.vercel.app",
     "steps": [
-      { "shot": "01-start" },
       { "semantics": true },
-      { "shot": "02-semantics" }
+      { "click": "Play 10X" },
+      { "wait": 5000 },
+      { "shot": "01-board" }
+    ]
+  },
+  "ludoroulette": {
+    "url": "https://ludo-10x.vercel.app",
+    "steps": [
+      { "semantics": true },
+      { "click": "Roulette" },
+      { "click": "Play" },
+      { "wait": 5000 },
+      { "shot": "01-board" }
     ]
   }
 }
