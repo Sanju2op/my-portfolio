@@ -1,20 +1,19 @@
 {
-  "streak-color": {
+  "streak": {
     "url": "https://streakdeck.vercel.app",
-    "steps": [{ "semantics": true }, { "click": "Add Counter" }, { "tap": [338, 486] }, { "shot": "01-colors" }]
-  },
-  "ludomid": {
-    "url": "https://ludo-10x.vercel.app",
+    "start": "2026-09-14T07:00:00",
     "steps": [
-      { "semantics": true }, { "click": "Play 10X" }, { "wait": 4000 },
-      { "repeat": 14, "do": [{ "tap": [30, 642], "after": 2500 }, { "tap": [56, 490], "after": 2500 }] },
-      { "shot": "turn-a" },
-      { "repeat": 14, "do": [{ "tap": [30, 642], "after": 2500 }, { "tap": [56, 490], "after": 2500 }] },
-      { "shot": "turn-b" }
+      { "semantics": true },
+      { "click": "Add Counter" }, { "click": "e.g. No junk food" }, { "type": "No junk food" }, { "tap": [338, 486] }, { "tap": [123, 683] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-10-03T07:00:00" }, { "tap": [369, 28] }, { "click": "e.g. No junk food" }, { "type": "Morning run" }, { "tap": [338, 486] }, { "tap": [267, 755] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-10-21T07:00:00" }, { "tap": [369, 28] }, { "click": "e.g. No junk food" }, { "type": "Read 20 pages" }, { "tap": [338, 486] }, { "tap": [338, 683] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-11-08T07:00:00" }, { "tap": [369, 28] }, { "click": "e.g. No junk food" }, { "type": "Daily coding" }, { "tap": [338, 486] }, { "tap": [267, 612] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-11-27T07:00:00" }, { "tap": [369, 28] }, { "click": "e.g. No junk food" }, { "type": "No sugar" }, { "tap": [338, 486] }, { "tap": [52, 612] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-12-12T07:00:00" }, { "tap": [369, 28] }, { "click": "e.g. No junk food" }, { "type": "Drink water" }, { "tap": [338, 486] }, { "tap": [267, 683] }, { "tap": [354, 517] }, { "click": "Done" },
+      { "date": "2026-12-24T09:41:00" }, { "wait": 3000 }, { "shot": "01-counters" },
+      { "tap": [105, 140] }, { "wait": 2000 }, { "shot": "02-detail" },
+      { "tap": [28, 28] }, { "click": "Calendar" }, { "wait": 2000 }, { "shot": "03-calendar" },
+      { "click": "Settings" }, { "wait": 2000 }, { "shot": "04-settings" }
     ]
-  },
-  "ludoroulette": {
-    "url": "https://ludo-10x.vercel.app",
-    "steps": [{ "semantics": true }, { "click": "Roulette" }, { "click": "Play Roulette" }, { "wait": 5000 }, { "shot": "01-board" }]
   }
 }
